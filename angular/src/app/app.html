@@ -1,0 +1,59 @@
+<div class="container">
+  <header>
+    <h1>Australian Company Number (ACN) Validator</h1>
+  </header>
+
+  <main>
+    <form (ngSubmit)="validateACN()" #acnForm="ngForm">
+      <div class="form-group">
+        <label for="acnInput">ACN Number:</label>
+        <input
+          type="text"
+          id="acnInput"
+          name="acnInput"
+          #acnInput="ngModel"
+          [(ngModel)]="acnNumber"
+          acnInput
+          placeholder="Enter 9 digits (e.g., 123456780)"
+          maxlength="9"
+          class="form-control"
+          [class.error]="hasError"
+          [class.success]="isValid && !hasError"
+          (input)="onInputChange()"
+          required
+        />
+
+        @if (acnForm.submitted || acnInput.touched) {
+        <div class="validation-messages">
+          @if (acnInput.errors?.['required']) {
+          <span class="error-message"> ACN number is required </span>
+          } @if (hasError && !acnInput.errors?.['required']) {
+          <span class="error-message">
+            {{ errorMessage }}
+          </span>
+          }
+        </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="!acnNumber">Validate ACN</button>
+    </form>
+
+    @if (showResult) {
+    <div class="result-section">
+      <div class="result-card" [class.valid]="isValid" [class.invalid]="!isValid">
+        <h3>Validation Result</h3>
+        <div class="result-content">
+          <p><strong>ACN:</strong> {{ acnNumber | acnDisplay }}</p>
+          <p>
+            <strong>Status:</strong>
+            <span class="status" [class.valid]="isValid" [class.invalid]="!isValid">
+              {{ isValid ? 'VALID' : 'INVALID' }}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+    }
+  </main>
+</div>
