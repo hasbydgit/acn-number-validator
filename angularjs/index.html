@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="acnValidatorApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACN Number Validator</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  </head>
+  <body ng-controller="MainController as vm">
+    <div class="container">
+      <header>
+        <h1>Australian Company Number (ACN) Validator</h1>
+      </header>
+
+      <main>
+        <form name="acnForm" ng-submit="vm.validateACN()" novalidate>
+          <div class="form-group">
+            <label for="acnInput">ACN Number:</label>
+            <input
+              type="text"
+              id="acnInput"
+              name="acnInput"
+              ng-model="vm.acnNumber"
+              acn-formatter
+              placeholder="Enter 9 digits (e.g., 123456789)"
+              maxlength="11"
+              class="form-control"
+              ng-class="{'error': vm.hasError, 'success': vm.isValid && !vm.hasError}"
+              required
+            />
+
+            <div
+              class="validation-messages"
+              ng-show="acnForm.acnInput.$touched"
+            >
+              <span
+                ng-show="acnForm.acnInput.$error.required"
+                class="error-message"
+              >
+                ACN number is required
+              </span>
+              <span
+                ng-show="vm.hasError && !acnForm.acnInput.$error.required"
+                class="error-message"
+              >
+                {{vm.errorMessage}}
+              </span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            ng-disabled="!vm.acnNumber"
+          >
+            Validate ACN
+          </button>
+        </form>
+
+        <div class="result-section" ng-show="vm.showResult">
+          <div
+            class="result-card"
+            ng-class="{'valid': vm.isValid, 'invalid': !vm.isValid}"
+          >
+            <h3>Validation Result</h3>
+            <div class="result-content">
+              <p><strong>ACN:</strong> {{vm.acnNumber | acnDisplay}}</p>
+              <p>
+                <strong>Status:</strong>
+                <span
+                  class="status"
+                  ng-class="{'valid': vm.isValid, 'invalid': !vm.isValid}"
+                >
+                  {{vm.isValid ? 'VALID' : 'INVALID'}}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="services/acnValidationService.js"></script>
+    <script src="controllers/mainController.js"></script>
+    <script src="directives/acnFormatter.js"></script>
+    <script src="filters/acnDisplay.js"></script>
+  </body>
+</html>
